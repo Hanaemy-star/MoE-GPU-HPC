@@ -124,9 +124,9 @@ for step in range(max_steps):
                     )
         print("=" * 30)
         print(f"step: {step}")
-        print(f"train LM loss: {total_loss}")
-        print(f"validation LM loss: {mean_loss}")
-        print(f"auxiliary loss: {aux}")
+        print(f"train LM loss: {lm_loss.item():.4f}")
+        print(f"validation LM loss: {mean_loss:.4f}")
+        print(f"auxiliary loss: {aux:.4f}")
         if counts is not None:
             distribution = (
                 counts.float()
