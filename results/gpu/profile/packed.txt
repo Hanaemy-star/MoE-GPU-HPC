@@ -1,0 +1,41 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                            aten::addmm        10.03%       1.166ms        14.87%       1.729ms      36.013us       6.946ms        77.22%       6.946ms     144.701us            48  
+                                  volta_sgemm_128x64_tn         0.00%       0.000us         0.00%       0.000us       0.000us       3.665ms        40.74%       3.665ms     152.695us            24  
+                                 volta_sgemm_128x128_tn         0.00%       0.000us         0.00%       0.000us       0.000us       3.252ms        36.16%       3.252ms     135.506us            24  
+                                             aten::sort         0.88%     102.335us         3.87%     450.265us     150.088us     361.592us         4.02%     394.071us     131.357us             3  
+void at::native::radixSortKVInPlace<-2, -1, 128, 32,...         0.00%       0.000us         0.00%       0.000us       0.000us     361.592us         4.02%     361.592us     120.531us             3  
+                                             aten::topk         0.69%      80.141us         1.27%     147.695us      49.232us     341.559us         3.80%     341.559us     113.853us             3  
+                                             aten::silu         2.73%     317.043us         4.26%     494.708us      20.613us     292.824us         3.26%     292.824us      12.201us            24  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     292.824us         3.26%     292.824us      12.201us            24  
+void at::native::sbtopk::gatherTopK<float, unsigned ...         0.00%       0.000us         0.00%       0.000us       0.000us     229.498us         2.55%     229.498us      76.499us             3  
+                                     aten::scatter_add_         0.40%      46.094us         0.61%      71.124us      23.708us     203.034us         2.26%     203.034us      67.678us             3  
+void at::native::vectorized_scatter_add_kernel<16, f...         0.00%       0.000us         0.00%       0.000us       0.000us     203.034us         2.26%     203.034us      67.678us             3  
+                                              aten::mul         1.07%     124.207us         1.66%     193.532us      21.504us     146.142us         1.62%     146.142us      16.238us             9  
+                                               aten::mm         1.17%     136.411us        22.58%       2.625ms     874.981us     139.134us         1.55%     139.134us      46.378us             3  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     127.774us         1.42%     127.774us      42.591us             3  
+                                           aten::gather         0.85%      98.894us         1.34%     155.867us      25.978us     118.175us         1.31%     118.175us      19.696us             6  
+                                  volta_sgemm_32x128_tn         0.00%       0.000us         0.00%       0.000us       0.000us     116.798us         1.30%     116.798us      38.933us             3  
+void at::native::bitonicSortKVInPlace<2, -1, 16, 16,...         0.00%       0.000us         0.00%       0.000us       0.000us     112.061us         1.25%     112.061us      37.354us             3  
+                                              aten::cat         0.43%      49.645us         0.65%      75.500us      25.167us     109.629us         1.22%     109.629us      36.543us             3  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us     109.629us         1.22%     109.629us      36.543us             3  
+void at::native::vectorized_gather_kernel<16, long>(...         0.00%       0.000us         0.00%       0.000us       0.000us      69.919us         0.78%      69.919us      23.306us             3  
+                                             aten::mean         0.49%      57.012us         0.71%      82.810us      27.603us      56.606us         0.63%      56.606us      18.869us             3  
+void at::native::reduce_kernel<128, 4, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us      56.606us         0.63%      56.606us      18.869us             3  
+                                              aten::sum         1.01%     117.610us         1.41%     163.837us      27.306us      52.287us         0.58%      52.287us       8.715us             6  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us      52.287us         0.58%      52.287us       8.715us             6  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us      48.256us         0.54%      48.256us      16.085us             3  
+                                         aten::bincount         0.61%      70.893us        22.51%       2.617ms     872.351us      42.751us         0.48%      99.869us      33.290us             3  
+void at::cuda::kernelHistogram1D<long, long, long, 1...         0.00%       0.000us         0.00%       0.000us       0.000us      42.751us         0.48%      42.751us      14.250us             3  
+                                          aten::aminmax         0.69%      79.662us         0.94%     109.128us      36.376us      38.911us         0.43%      38.911us      12.970us             3  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us      38.911us         0.43%      38.911us      12.970us             3  
+                                            aten::fill_         0.38%      44.140us         0.82%      95.901us      15.984us      35.455us         0.39%      35.455us       5.909us             6  
+                                            aten::copy_         0.89%     103.028us        21.12%       2.455ms     163.663us      34.846us         0.39%      34.846us       2.323us            15  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us      28.799us         0.32%      28.799us       1.200us            24  
+                                              aten::div         0.74%      85.729us         1.13%     131.010us      21.835us      28.191us         0.31%      28.191us       4.698us             6  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      27.360us         0.30%      27.360us       9.120us             3  
+                         Memcpy DtoD (Device -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      24.543us         0.27%      24.543us       2.727us             9  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 11.625ms
+Self CUDA time total: 8.994ms

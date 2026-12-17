@@ -6,16 +6,11 @@ torch.manual_seed(42)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-model = MoE(
-    d_model=64,
-    d_ff=128,
-    num_experts=4,
-    top_k=2
-).to(device)
+model = MoE(d_model=64, d_ff=128, num_experts=4, top_k=2).to(device)
 
 x = torch.randn(3, 5, 64, device=device)
 
-y, _, _  = model(x)
+y, _, _ = model(x)
 
 print("Device:", device)
 print("Input shape:", x.shape)

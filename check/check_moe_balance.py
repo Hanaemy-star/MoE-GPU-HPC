@@ -6,12 +6,7 @@ torch.manual_seed(42)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-model = MoE(
-    d_model=64,
-    d_ff=128,
-    num_experts=4,
-    top_k=2
-).to(device)
+model = MoE(d_model=64, d_ff=128, num_experts=4, top_k=2).to(device)
 
 x = torch.randn(8, 128, 64, device=device)
 
@@ -43,20 +38,10 @@ assert torch.isfinite(model.router.weight.grad).all()
 
 probs = torch.full((4, 4), 0.25, device=device)
 
-indices = torch.tensor([
-    [0, 1],
-    [1, 2],
-    [2, 3],
-    [3, 0]
-], device=device)
+indices = torch.tensor([[0, 1], [1, 2], [2, 3], [3, 0]], device=device)
 
-balanced_loss, balanced_counts = (
-    model.load_balancing_loss(probs, indices)
-)
+balanced_loss, balanced_counts = model.load_balancing_loss(probs, indices)
 
-torch.testing.assert_close(
-    balanced_loss,
-    torch.tensor(1.0, device=device)
-)
+torch.testing.assert_close(balanced_loss, torch.tensor(1.0, device=device))
 
 print("All load balancing checks passed!")

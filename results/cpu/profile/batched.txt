@@ -1,0 +1,40 @@
+-----------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                         Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-----------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                aten::baddbmm        77.93%     193.899ms        81.82%     203.599ms      33.933ms             6  
+                   aten::silu        11.69%      29.091ms        11.69%      29.091ms       9.697ms             3  
+                  aten::copy_         4.85%      12.074ms         4.85%      12.074ms     447.168us            27  
+                  aten::fill_         1.05%       2.607ms         1.05%       2.607ms     124.130us            21  
+            aten::index_copy_         1.00%       2.477ms         1.00%       2.481ms     827.105us             3  
+           aten::index_select         0.76%       1.891ms         0.78%       1.936ms     645.305us             3  
+                    aten::sum         0.60%       1.502ms         0.69%       1.726ms     143.869us            12  
+                     aten::mm         0.48%       1.196ms         0.48%       1.199ms     399.580us             3  
+               aten::_softmax         0.41%       1.018ms         0.41%       1.018ms     339.239us             3  
+                    aten::mul         0.32%     802.343us         0.33%     813.079us      67.757us            12  
+                   aten::topk         0.22%     557.465us         0.22%     557.465us     185.822us             3  
+                   aten::sort         0.16%     397.185us         0.19%     462.373us     154.124us             3  
+              aten::unsqueeze         0.05%     126.603us         0.06%     149.157us      12.430us            12  
+              aten::transpose         0.04%      92.781us         0.05%     113.631us      12.626us             9  
+                  aten::empty         0.03%      86.173us         0.03%      86.173us       3.591us            24  
+                 aten::arange         0.03%      76.212us         0.06%     147.182us       8.177us            18  
+                  aten::index         0.03%      71.766us         0.03%      79.429us      26.476us             3  
+             aten::as_strided         0.03%      71.658us         0.03%      71.658us       1.257us            57  
+                   aten::view         0.03%      69.760us         0.03%      69.760us       2.907us            24  
+                aten::flatten         0.03%      66.600us         0.04%      90.285us      10.032us             9  
+                    aten::div         0.02%      50.647us         0.04%     106.361us      17.727us             6  
+                 aten::expand         0.02%      48.439us         0.02%      55.792us       6.199us             9  
+           aten::scatter_add_         0.02%      46.531us         0.02%      50.247us      16.749us             3  
+      aten::repeat_interleave         0.02%      39.520us         1.01%       2.521ms     840.495us             3  
+               aten::_to_copy         0.01%      31.289us         0.03%      66.168us       5.514us            12  
+               aten::scatter_         0.01%      25.928us         0.01%      26.820us       8.940us             3  
+          aten::empty_strided         0.01%      24.284us         0.01%      24.284us       1.349us            18  
+             aten::empty_like         0.01%      23.666us         0.02%      56.504us       6.278us             9  
+              aten::new_zeros         0.01%      23.557us         0.99%       2.471ms     411.817us             6  
+                   aten::mean         0.01%      23.356us         0.03%      80.450us      26.817us             3  
+                 aten::select         0.01%      23.076us         0.01%      29.143us       4.857us             6  
+                    aten::sub         0.01%      21.793us         0.01%      21.793us       3.632us             6  
+                   aten::div_         0.01%      21.160us         0.01%      34.241us      11.414us             3  
+                 aten::cumsum         0.01%      19.389us         0.01%      20.110us       6.703us             3  
+                     aten::to         0.01%      18.692us         0.03%      84.860us       4.041us            21  
+-----------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 248.824ms

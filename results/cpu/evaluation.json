@@ -1,0 +1,83 @@
+{
+  "environment": {
+    "date_utc": "2026-12-17T08:39:24.989365+00:00",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 1,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "torch": "2.9.1+cpu",
+    "triton": "3.5.1",
+    "precision": "highest",
+    "cuda": null
+  },
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "train_bytes": 1003854,
+  "val_bytes": 111540,
+  "windows": 1742,
+  "targets": 111488,
+  "unused_tail": 51,
+  "batch": 32,
+  "models": {
+    "dense": {
+      "sha256": "95e9c18c28cfa84291d9b3e8277be3cddb586086e9019e552dc6310510fc219f",
+      "step": 300,
+      "parameters": 103424,
+      "ce": 2.9485903605121058,
+      "bits_per_byte": 4.253916690723816,
+      "perplexity": 19.079040195048638,
+      "max_logit_error": {
+        "reference": 0.0
+      },
+      "ce_by_backend": {
+        "reference": 2.9485903605121058
+      }
+    },
+    "moe": {
+      "sha256": "240734edc2619422d285294e49662481ae780237b04e9ed3db0d4e6198b0ec13",
+      "step": 300,
+      "parameters": 203392,
+      "ce": 2.896430345709531,
+      "bits_per_byte": 4.178665696035446,
+      "perplexity": 18.10938560719738,
+      "max_logit_error": {
+        "reference": 0.0,
+        "packed": 0.0,
+        "batched": 0.0
+      },
+      "ce_by_backend": {
+        "reference": 2.896430345709531,
+        "packed": 2.896430345709531,
+        "batched": 2.896430345709531
+      },
+      "assignments": [
+        [
+          65716,
+          75488,
+          40819,
+          40953
+        ],
+        [
+          49203,
+          30150,
+          72699,
+          70924
+        ]
+      ],
+      "shares": [
+        [
+          0.29472230195177956,
+          0.3385476463834673,
+          0.18306454506314582,
+          0.18366550660160735
+        ],
+        [
+          0.2206650043053961,
+          0.13521634615384615,
+          0.32603957376578646,
+          0.3180790757749713
+        ]
+      ]
+    }
+  }
+}

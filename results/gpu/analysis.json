@@ -1,0 +1,190 @@
+{
+  "gpu": "Tesla T4",
+  "n_checks": 27,
+  "max_abs_checks": 4.6193599700927734e-07,
+  "main": {
+    "series": 448,
+    "timed_forwards": 8960,
+    "cells": 16,
+    "backends": {
+      "packed": {
+        "wins": 16,
+        "cells": 16,
+        "geomean": 1.7730262002303951,
+        "min": 1.0001620521287369,
+        "max": 3.003076405813758,
+        "p025_p975": [
+          1.7082550585953904,
+          1.8051853692922026
+        ],
+        "first_place": 4,
+        "event_geomean": 1.773913368414543,
+        "max_abs": 0.0
+      },
+      "batched": {
+        "wins": 14,
+        "cells": 16,
+        "geomean": 2.391711550811958,
+        "min": 0.9819196083692187,
+        "max": 7.751544314749909,
+        "p025_p975": [
+          2.3295699681792157,
+          2.4648257456470395
+        ],
+        "first_place": 11,
+        "event_geomean": 2.39343355427695,
+        "max_abs": 9.5367431640625e-07
+      },
+      "triton": {
+        "wins": 8,
+        "cells": 16,
+        "geomean": 1.1067794490312106,
+        "min": 0.2944525811742408,
+        "max": 5.061886346536878,
+        "p025_p975": [
+          1.060994536757826,
+          1.149856295113254
+        ],
+        "first_place": 1,
+        "event_geomean": 1.1071137552985852,
+        "max_abs": 9.5367431640625e-07
+      }
+    },
+    "first_by_n": {
+      "128": {
+        "batched": 3,
+        "triton": 1
+      },
+      "512": {
+        "batched": 4
+      },
+      "2048": {
+        "batched": 4
+      },
+      "8192": {
+        "packed": 4
+      }
+    }
+  },
+  "stress": {
+    "series": 576,
+    "timed_forwards": 2880,
+    "cells": 16,
+    "backends": {
+      "packed": {
+        "wins": 16,
+        "cells": 16,
+        "geomean": 2.02240204122499,
+        "min": 1.2669312983580807,
+        "max": 2.9646312155975747,
+        "p025_p975": [
+          1.9887927913272034,
+          2.101381526181166
+        ],
+        "first_place": 8,
+        "event_geomean": 2.0277760225438692,
+        "max_abs": 0.0
+      },
+      "batched": {
+        "wins": 11,
+        "cells": 16,
+        "geomean": 1.4322135851211908,
+        "min": 0.1393526478208995,
+        "max": 7.676555497135942,
+        "p025_p975": [
+          1.4108488215294706,
+          1.4743066417921313
+        ],
+        "first_place": 8,
+        "event_geomean": 1.4337810579739991,
+        "max_abs": 1.2516975402832031e-06
+      },
+      "triton": {
+        "wins": 10,
+        "cells": 16,
+        "geomean": 1.238516683857547,
+        "min": 0.34749231122270796,
+        "max": 4.210484307245842,
+        "p025_p975": [
+          1.2150941566075186,
+          1.2889336164763137
+        ],
+        "first_place": 0,
+        "event_geomean": 1.2389084657068654,
+        "max_abs": 1.2516975402832031e-06
+      }
+    },
+    "first_by_n": {
+      "128": {
+        "batched": 4,
+        "packed": 4
+      },
+      "2048": {
+        "batched": 4,
+        "packed": 4
+      }
+    }
+  },
+  "profile": {
+    "device": "cuda",
+    "tokens": 2048,
+    "experts": 8,
+    "steps": 3,
+    "trace": false,
+    "out": "/tmp/moe-2cpbc9u5/results/profile"
+  },
+  "calls_per_forward": {
+    "reference": {
+      "aten::nonzero": 8.0,
+      "aten::index_add_": 8.0,
+      "aten::addmm": 16.0,
+      "aten::baddbmm": 0.0,
+      "cudaStreamSynchronize": 10.0,
+      "cudaLaunchKernel": 111.0,
+      "cudaLaunchKernelExC": 1.0,
+      "cuLaunchKernelEx": 0.0,
+      "_project": 0.0,
+      "_combine": 0.0
+    },
+    "packed": {
+      "aten::nonzero": 0.0,
+      "aten::index_add_": 1.0,
+      "aten::addmm": 16.0,
+      "aten::baddbmm": 0.0,
+      "cudaStreamSynchronize": 3.0,
+      "cudaLaunchKernel": 47.0,
+      "cudaLaunchKernelExC": 1.0,
+      "cuLaunchKernelEx": 0.0,
+      "_project": 0.0,
+      "_combine": 0.0
+    },
+    "batched": {
+      "aten::nonzero": 0.0,
+      "aten::index_add_": 0.0,
+      "aten::addmm": 0.0,
+      "aten::baddbmm": 2.0,
+      "cudaStreamSynchronize": 1.0,
+      "cudaLaunchKernel": 38.0,
+      "cudaLaunchKernelExC": 1.0,
+      "cuLaunchKernelEx": 0.0,
+      "_project": 0.0,
+      "_combine": 0.0
+    },
+    "triton": {
+      "aten::nonzero": 0.0,
+      "aten::index_add_": 0.0,
+      "aten::addmm": 0.0,
+      "aten::baddbmm": 0.0,
+      "cudaStreamSynchronize": 0.0,
+      "cudaLaunchKernel": 29.0,
+      "cudaLaunchKernelExC": 1.0,
+      "cuLaunchKernelEx": 3.0,
+      "_project": 2.0,
+      "_combine": 1.0
+    }
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42
+  }
+}

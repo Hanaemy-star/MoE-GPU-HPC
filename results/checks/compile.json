@@ -1,0 +1,390 @@
+{
+  "target": "sm_86",
+  "triton": "3.5.1",
+  "kernels": [
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 1,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 92384,
+      "sha256": "d7e3acd242a3664e31412ca65ace046eab07a7e34f89f599f4d877346d6cc52d",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 1,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87264,
+      "sha256": "605a28187e0aeb159c14220755dba7910c3002a0a18e47449b050dd11433426d",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 8,
+        "E_PAD": 8,
+        "K": 1,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 92512,
+      "sha256": "7f5fff16ab2345223e4e09c4da0474dd741c973ee08b7a073df9673a26059afb",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 8,
+        "E_PAD": 8,
+        "K": 1,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87392,
+      "sha256": "83677e77683fe644ed6913306f3e99926bba000d0dc9b05c5e548b8efd7423ee",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 16,
+        "E_PAD": 16,
+        "K": 1,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 92640,
+      "sha256": "15171484c95a58e3e3b0e2bae9d301ffea7fb827870fbff851be19e793a1385b",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 16,
+        "E_PAD": 16,
+        "K": 1,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87520,
+      "sha256": "1aadade8bfa03391089885005f74b7304bcda92e76c33e1545ad7644592bb61d",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 32,
+        "E_PAD": 32,
+        "K": 1,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 93920,
+      "sha256": "9ac14e23db1d3a6648279c092082f19f8cbeb2affbdd08874475cf9f35cfc84f",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 32,
+        "E_PAD": 32,
+        "K": 1,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 88160,
+      "sha256": "8f76b3093b4c8534a44de0682421d77e5761643018a2ca3a597f93fd47f6407c",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_combine",
+      "constants": {
+        "K": 1,
+        "D": 256,
+        "BLOCK": 256
+      },
+      "cubin_bytes": 5608,
+      "sha256": "10b8ef62268f0f7c85a510e331c039fe0b85ea5b3d00b83292cf7249d4930035",
+      "shared_bytes": 0
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 2,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 93536,
+      "sha256": "2c0156f285a18af6f167fbdda36c503d74147ff42e04bbc6eacd6d85d5568d07",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 2,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87264,
+      "sha256": "605a28187e0aeb159c14220755dba7910c3002a0a18e47449b050dd11433426d",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 8,
+        "E_PAD": 8,
+        "K": 2,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 93536,
+      "sha256": "02049f16c75016c0af3d11a7134d23559b2514b7b022cbe2ebd31b13ace84264",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 8,
+        "E_PAD": 8,
+        "K": 2,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87392,
+      "sha256": "83677e77683fe644ed6913306f3e99926bba000d0dc9b05c5e548b8efd7423ee",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 16,
+        "E_PAD": 16,
+        "K": 2,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 93664,
+      "sha256": "2bc90383f6d22d6ca696a026278d0c53d2e6193bde71e48e5c7bfe9cb0597cc5",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 16,
+        "E_PAD": 16,
+        "K": 2,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87520,
+      "sha256": "1aadade8bfa03391089885005f74b7304bcda92e76c33e1545ad7644592bb61d",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 32,
+        "E_PAD": 32,
+        "K": 2,
+        "DIN": 256,
+        "DOUT": 1024,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 95072,
+      "sha256": "866004a52beef82af8366d3fce2bb8d02a04f8be7ad96fb1123e9b34d07b1fa8",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 32,
+        "E_PAD": 32,
+        "K": 2,
+        "DIN": 1024,
+        "DOUT": 256,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 88160,
+      "sha256": "8f76b3093b4c8534a44de0682421d77e5761643018a2ca3a597f93fd47f6407c",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_combine",
+      "constants": {
+        "K": 2,
+        "D": 256,
+        "BLOCK": 256
+      },
+      "cubin_bytes": 6632,
+      "sha256": "400acd85fa4eeec4b8b813ac4d5a66e496a14b846d3efdffd50aacaa089976f9",
+      "shared_bytes": 0
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 1,
+        "DIN": 64,
+        "DOUT": 128,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 86112,
+      "sha256": "7be73a7c80e378024fea47b8d6c428df086e74c6f23fbcfe104db22e5d55bd50",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 1,
+        "DIN": 128,
+        "DOUT": 64,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87264,
+      "sha256": "d4bf914d4db1ef52194ace0ced34a409a687b43f635b60a428896e53b1a4fde5",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_combine",
+      "constants": {
+        "K": 1,
+        "D": 64,
+        "BLOCK": 256
+      },
+      "cubin_bytes": 5480,
+      "sha256": "d1b6cde4815dfe0887a6ee150bb333c7fa20e414bef0a4e39b8c872323aaf4ae",
+      "shared_bytes": 0
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 2,
+        "DIN": 64,
+        "DOUT": 128,
+        "FIRST": true,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87008,
+      "sha256": "84fb045c382ebb2080a154871bfa22a5e9769888277bcb5ad0c698e4d31ddec1",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_project",
+      "constants": {
+        "E": 4,
+        "E_PAD": 4,
+        "K": 2,
+        "DIN": 128,
+        "DOUT": 64,
+        "FIRST": false,
+        "BM": 32,
+        "BN": 64,
+        "BK": 32
+      },
+      "cubin_bytes": 87264,
+      "sha256": "d4bf914d4db1ef52194ace0ced34a409a687b43f635b60a428896e53b1a4fde5",
+      "shared_bytes": 12288
+    },
+    {
+      "name": "_combine",
+      "constants": {
+        "K": 2,
+        "D": 64,
+        "BLOCK": 256
+      },
+      "cubin_bytes": 6504,
+      "sha256": "a21618021951b08d22b9da9c89921140a1b4c737fe875b23ad83418f9b316e79",
+      "shared_bytes": 0
+    }
+  ]
+}

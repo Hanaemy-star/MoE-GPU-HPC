@@ -1,0 +1,21 @@
+{
+  "environment": {
+    "date_utc": "2026-12-17T08:47:41.257999+00:00",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 1,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "torch": "2.9.1+cpu",
+    "triton": "3.5.1",
+    "precision": "highest",
+    "cuda": null
+  },
+  "args": {
+    "device": "cpu",
+    "out": "results/cpu/lm",
+    "warmup": 8,
+    "repeats": 11,
+    "iterations": 10
+  }
+}

@@ -1,5 +1,6 @@
 import torch
-import torch.nn as nn
+from torch import nn
+
 
 class DenseFFN(nn.Module):
     def __init__(self, d_model: int, d_ff: int):
@@ -15,4 +16,3 @@ class DenseFFN(nn.Module):
         x = self.ffn2(x)
 
         return x
-        

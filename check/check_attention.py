@@ -6,10 +6,7 @@ torch.manual_seed(42)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-model = CausalSelfAttention(
-    d_model=64,
-    num_heads=4
-).to(device)
+model = CausalSelfAttention(d_model=64, num_heads=4).to(device)
 
 x = torch.randn(3, 5, 64, device=device)
 
@@ -42,10 +39,7 @@ with torch.no_grad():
     y_modified = model(x_modified)
 
     torch.testing.assert_close(
-        y_original[:, :3, :],
-        y_modified[:, :3, :],
-        atol=1e-5,
-        rtol=1e-5
+        y_original[:, :3, :], y_modified[:, :3, :], atol=1e-5, rtol=1e-5
     )
 
 print("Causal masking check passed!")

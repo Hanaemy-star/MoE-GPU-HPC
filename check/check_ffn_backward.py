@@ -4,20 +4,11 @@ from src.models.ffn import DenseFFN
 
 torch.manual_seed(42)
 
-device = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
-)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-model = DenseFFN(
-    d_model=64,
-    d_ff=128
-).to(device).double()
+model = DenseFFN(d_model=64, d_ff=128).to(device).double()
 
-x = torch.randn(
-    4, 16, 64,
-    device=device,
-    dtype=torch.float64
-)
+x = torch.randn(4, 16, 64, device=device, dtype=torch.float64)
 
 # Эталонный backward через PyTorch Autograd
 
@@ -29,7 +20,6 @@ loss.backward()
 # Самостоятельная реализация forward и backward
 
 with torch.no_grad():
-
     X = x.reshape(-1, 64)
 
     W1 = model.ffn1.weight

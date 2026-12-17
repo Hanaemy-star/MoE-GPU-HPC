@@ -1,0 +1,79 @@
+check/check_attention.py
+Input shape: torch.Size([3, 5, 64])
+Output shape: torch.Size([3, 5, 64])
+q_proj.weight grad norm: 0.0210223700851202
+k_proj.weight grad norm: 0.017679089680314064
+v_proj.weight grad norm: 0.12207262963056564
+out_proj.weight grad norm: 0.08470238745212555
+Causal masking check passed!
+All attention checks passed!
+check/check_data.py
+Train tokens: 1003854
+Val tokens: 111540
+X shape: torch.Size([8, 64])
+Y shape: torch.Size([8, 64])
+X device: cpu
+Y device: cpu
+All data checks passed!
+check/check_ffn.py
+Input shape: torch.Size([4, 16, 64])
+Output shape: torch.Size([4, 16, 64])
+Loss: 0.03766975924372673
+ffn1.weight shape: torch.Size([128, 64]) has_grad: True
+ffn1.bias shape: torch.Size([128]) has_grad: True
+ffn2.weight shape: torch.Size([64, 128]) has_grad: True
+ffn2.bias shape: torch.Size([64]) has_grad: True
+All checks passed!
+check/check_ffn_backward.py
+All manual gradients match Autograd!
+check/check_moe.py
+Device: cpu
+Input shape: torch.Size([3, 5, 64])
+Output shape: torch.Size([3, 5, 64])
+Loss: 0.01846018247306347
+experts.0.ffn1.weight grad norm: 0.008198422379791737
+experts.0.ffn1.bias grad norm: 0.0012022972805425525
+experts.0.ffn2.weight grad norm: 0.008813128806650639
+experts.0.ffn2.bias grad norm: 0.0028620059601962566
+experts.1.ffn1.weight grad norm: 0.009406188502907753
+experts.1.ffn1.bias grad norm: 0.0014839771902188659
+experts.1.ffn2.weight grad norm: 0.011001072824001312
+experts.1.ffn2.bias grad norm: 0.0036584637127816677
+experts.2.ffn1.weight grad norm: 0.014405272901058197
+experts.2.ffn1.bias grad norm: 0.002531317062675953
+experts.2.ffn2.weight grad norm: 0.016102127730846405
+experts.2.ffn2.bias grad norm: 0.005362715572118759
+experts.3.ffn1.weight grad norm: 0.009126387536525726
+experts.3.ffn1.bias grad norm: 0.00139443832449615
+experts.3.ffn2.weight grad norm: 0.010884126648306847
+experts.3.ffn2.bias grad norm: 0.004057963378727436
+router.weight grad norm: 0.015035780146718025
+All MoE checks passed!
+check/check_moe_balance.py
+Output shape: torch.Size([8, 128, 64])
+Main loss: 0.019729895517230034
+Auxiliary loss: 1.0014119148254395
+Total loss: 0.029744014143943787
+Expert counts: tensor([495, 479, 547, 527])
+Expert distribution: tensor([0.2417, 0.2339, 0.2671, 0.2573])
+All load balancing checks passed!
+check/check_transformer.py
+
+Model: Dense
+Logits shape: torch.Size([4, 32, 256])
+LM loss: 5.6567511558532715
+Aux loss: 0.0
+Expert counts: None
+Parameters: 107520
+Transformer blocks are independent!
+All checks passed!
+
+Model: MoE
+Logits shape: torch.Size([4, 32, 256])
+LM loss: 5.7286787033081055
+Aux loss: 1.0075430870056152
+Expert counts: tensor([[67, 60, 66, 63],
+        [61, 53, 61, 81]])
+Parameters: 207488
+Transformer blocks are independent!
+All checks passed!

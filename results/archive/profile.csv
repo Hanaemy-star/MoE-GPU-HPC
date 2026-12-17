@@ -1,0 +1,7 @@
+operation,self_cuda_percent
+addmm,67.57
+silu,7.82
+index,5.92
+nonzero,5.18
+index_add_,4.01
+topk,2.55

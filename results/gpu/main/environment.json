@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "date_utc": "2026-12-17T09:00:29.932692+00:00",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "device": "cuda",
+    "threads": 1,
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "precision": "highest",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "vram_bytes": 15637086208,
+    "driver": "580.82.07"
+  },
+  "args": {
+    "device": "cuda",
+    "tokens": [
+      128,
+      512,
+      2048,
+      8192
+    ],
+    "experts": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "top_k": [
+      2
+    ],
+    "routing": [
+      "random"
+    ],
+    "backends": [
+      "reference",
+      "packed",
+      "batched",
+      "triton"
+    ],
+    "d_model": 256,
+    "d_ff": 1024,
+    "threads": 1,
+    "seed": 42,
+    "warmup": 10,
+    "repeats": 7,
+    "iterations": 20,
+    "out": "/tmp/moe-2cpbc9u5/results/main"
+  }
+}

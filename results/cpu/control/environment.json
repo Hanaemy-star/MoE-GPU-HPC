@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "date_utc": "2026-12-17T08:47:49.482605+00:00",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 1,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "torch": "2.9.1+cpu",
+    "triton": "3.5.1",
+    "precision": "highest",
+    "cuda": null
+  },
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    137
+  ],
+  "steps": 300,
+  "batch": 8,
+  "length": 64,
+  "probe_targets": 8192,
+  "val_targets": 111488,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "aux_coefficient": 0.01
+}

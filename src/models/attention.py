@@ -1,6 +1,7 @@
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
+
 
 class CausalSelfAttention(nn.Module):
     def __init__(
@@ -11,7 +12,7 @@ class CausalSelfAttention(nn.Module):
 
         super().__init__()
 
-        assert (d_model % num_heads == 0)
+        assert d_model % num_heads == 0
 
         self.d_model = d_model
         self.num_heads = num_heads
@@ -32,7 +33,7 @@ class CausalSelfAttention(nn.Module):
         q = q.reshape(B, T, self.num_heads, self.head_dim).transpose(1, 2)
         k = k.reshape(B, T, self.num_heads, self.head_dim).transpose(1, 2)
         v = v.reshape(B, T, self.num_heads, self.head_dim).transpose(1, 2)
-        
+
         y = F.scaled_dot_product_attention(
             query=q,
             key=k,
@@ -40,7 +41,7 @@ class CausalSelfAttention(nn.Module):
             dropout_p=0.0,
             is_causal=True,
         )
-        
+
         y = y.transpose(1, 2).reshape(B, T, D)
 
         out = self.out_proj(y)

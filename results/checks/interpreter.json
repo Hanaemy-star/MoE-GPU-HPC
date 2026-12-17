@@ -1,0 +1,202 @@
+{
+  "environment": {
+    "date_utc": "2026-12-17T08:46:43.543589+00:00",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 1,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "torch": "2.9.1+cpu",
+    "triton": "3.5.1",
+    "precision": "highest",
+    "cuda": null
+  },
+  "interpreter": true,
+  "cases": [
+    {
+      "n": 1,
+      "e": 1,
+      "k": 1,
+      "d": 13,
+      "h": 19,
+      "routing": "random",
+      "backend": "triton",
+      "max_abs": 5.960464477539063e-08,
+      "counts": [
+        1
+      ]
+    },
+    {
+      "n": 7,
+      "e": 5,
+      "k": 2,
+      "d": 17,
+      "h": 33,
+      "routing": "random",
+      "backend": "triton",
+      "max_abs": 8.940696716308594e-08,
+      "counts": [
+        2,
+        6,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "n": 33,
+      "e": 8,
+      "k": 1,
+      "d": 65,
+      "h": 47,
+      "routing": "hot",
+      "backend": "triton",
+      "max_abs": 1.7881393432617188e-07,
+      "counts": [
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 35,
+      "e": 7,
+      "k": 3,
+      "d": 37,
+      "h": 71,
+      "routing": "random",
+      "backend": "triton",
+      "max_abs": 1.4901161193847656e-07,
+      "counts": [
+        18,
+        21,
+        12,
+        19,
+        16,
+        10,
+        9
+      ]
+    },
+    {
+      "n": 63,
+      "e": 4,
+      "k": 2,
+      "d": 64,
+      "h": 128,
+      "routing": "hot",
+      "backend": "triton",
+      "max_abs": 2.682209014892578e-07,
+      "counts": [
+        63,
+        63,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 129,
+      "e": 8,
+      "k": 2,
+      "d": 64,
+      "h": 128,
+      "routing": "random",
+      "backend": "triton",
+      "max_abs": 2.086162567138672e-07,
+      "counts": [
+        29,
+        26,
+        27,
+        31,
+        37,
+        36,
+        33,
+        39
+      ]
+    },
+    {
+      "n": 32,
+      "e": 4,
+      "k": 4,
+      "d": 32,
+      "h": 96,
+      "routing": "random",
+      "backend": "triton",
+      "max_abs": 1.1920928955078125e-07,
+      "counts": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "n": 9,
+      "e": 8,
+      "k": 2,
+      "d": 256,
+      "h": 1024,
+      "routing": "random",
+      "backend": "triton",
+      "max_abs": 2.086162567138672e-07,
+      "counts": [
+        2,
+        0,
+        3,
+        3,
+        4,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "n": 17,
+      "e": 32,
+      "k": 2,
+      "d": 129,
+      "h": 257,
+      "routing": "hot",
+      "backend": "triton",
+      "max_abs": 2.384185791015625e-07,
+      "counts": [
+        17,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoE · лаборатория измерений</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#142e40;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:3vh auto}header{display:flex;justify-content:space-between;font-size:.81rem;letter-spacing:.04em;font-weight:650;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,48px);line-height:1.08;letter-spacing:-.04em;margin:28px 0 10px}
+h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}#device,small,.muted,label{color:#506675}
+label{font-size:.85rem;display:grid;gap:5px}select,button{font:inherit;font-weight:600;cursor:pointer;background:white;border:1px solid #bfd0d4;border-radius:6px;color:#142e40;padding:9px 14px}
+option{color:#142e40}button[aria-pressed=true]{background:#153348;border-color:#153348;color:white}
+nav,.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}nav{margin-bottom:0}section{border-top:1px solid #cbd6d6;padding:20px 0}#note{margin:16px 0;font-size:1.08rem;max-width:950px}
+.row{display:grid;grid-template-columns:104px 1fr 132px 82px;align-items:center;gap:15px;margin:15px 0;font-variant-numeric:tabular-nums}
+.track{background:#e2e8e7;height:30px}.fill{height:100%;transition:width .25s}.right{text-align:right}
+#hist{height:130px;display:flex;gap:5px;align-items:end;border-bottom:1px solid #b1c7ce;margin-bottom:32px}
+.bar{background:#078574;position:relative;flex:1;min-width:0;text-align:center}.bar span{position:absolute;bottom:-24px;left:0;right:0;font:12px system-ui}.bar b{position:absolute;bottom:100%;left:0;right:0;font:12px system-ui}
+#rows{margin:20px 0}small{display:block}footer{border-top:1px solid #cbd6d6;padding:12px 0;font-size:14px;color:#486075}
+@media(max-width:720px){.row{grid-template-columns:75px 1fr 78px 52px;font-size:12px;gap:8px}.bar b{display:none}.bar span{font-size:9px}#hist{gap:2px}body{font-size:14px}button{padding:7px}main{margin:16px auto}nav{gap:5px}}
+.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+#run{color:#006e62}#runLabel{font-weight:600}
+#controls{margin-top:12px}.gpuStats{display:flex;justify-content:space-between;gap:12px;margin:6px 0 0;font-size:14px;color:#516675;flex-wrap:wrap}
+#detail{border-collapse:collapse;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums;width:100%}td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfe0}
+td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}summary{cursor:pointer;color:#006e62;font-weight:600}
+#metric{margin:0 6px;padding:4px 8px}#legend{margin-top:12px}#bars{height:auto}
+@media(min-width:730px){.row{margin:11px 0}.track{height:25px}h1{font-size:38px;margin-top:16px}nav{margin:9px 0 0}#rows{margin:12px 0}section{padding:14px 0}#hist{height:115px}}
+</style>
+<main>
+<header><span>МФТИ &nbsp; / &nbsp; MIXTURE-OF-EXPERTS</span><span id="device"></span></header>
+<h1>Сколько времени занимает проход?</h1>
+<p class="muted">Выбери конфигурацию, чтобы сравнить реализации на одинаковых входах и весах.</p>
+<div class="switch"><span id="runLabel">Устройство</span><select id="run" aria-labelledby="runLabel"></select></div><nav><button data-key="main">Слой MoE</button><button data-key="stress">Перекос нагрузки</button><button data-key="lm">Весь Transformer</button></nav>
+<div class="controls" id="controls"></div>
+<section><div class="gpuStats"><h2 id="heading"></h2><select id="metric" aria-label="Метрика"><option value="wall_ms">Время хоста, мс</option><option value="event_ms">CUDA Events, мс</option><option value="extra_mib">Пик сверх базы, МиБ</option><option value="tokens_s">Токенов в секунду</option></select></div>
+<div id="rows"></div><small id="legend"></small><p id="note"></p><details><summary>Числа и разброс времени</summary><div class="scroll"><table id="detail"></table></div></details></section>
+<section id="balance"><h2>Сколько назначений получил каждый эксперт</h2><div id="hist"></div><p id="distribution"></p></section>
+<footer id="foot"></footer>
+</main>
+<script>
+const runs=__RESULTS__;
+const by=id=>document.getElementById(id);
+const fmt=(x,n=2)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const colors={reference:'#2a4768',packed:'#008575',batched:'#d66b31',triton:'#7853bb'};
+const options={n:'Токенов N',e:'Экспертов E',k:'Выбираем K',routing:'Маршрутизация',batch:'Размер батча B'};
+let mode,data;
+for (let [i,r] of runs.entries())by('run').add(new Option((r.env.gpu||r.env.cpu)+(r.env.device==='cuda'?'  ·  GPU':'  ·  CPU'),i));
+function switchDevice(){
+ data=runs[+by('run').value];
+ document.querySelectorAll('nav button').forEach(el=>el.hidden=!data[el.dataset.key]);
+ by('device').textContent=(data.env.gpu||data.env.cpu)+'  /  '+data.env.device.toUpperCase()+'  /  FP32';
+change(data[mode]?mode:'main');
+}
+by('run').onchange=switchDevice;
+by('metric').onchange=draw;
+function change(key){
+ const gpu=data.env.device==='cuda'&&key!=='lm';
+ for(let option of by('metric').options)option.disabled=!gpu&&['event_ms','extra_mib'].includes(option.value);
+ by('metric').value='wall_ms';
+ mode=key;
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.key===key));
+ by('controls').replaceChildren();
+ const cols=mode==='lm'?['batch']:['n','e','k','routing'];
+ for(let col of cols){
+  const values=mode==='lm'?['1 × 1','1 × 64','8 × 64','32 × 64']:[...new Set(data[key].rows.map(r=>r[col]))];
+  if(values.length===1)continue;
+  const label=document.createElement('label');
+  label.textContent=col==='batch'?'Батч × длина контекста':options[col];
+  const sel=document.createElement('select');sel.id=col;
+  for(let v of values)sel.add(new Option(({hot:'Одни и те же K',random:'Обычная'})[v]||v,v));
+  const preferred={n:mode==='stress'?'2048':(gpu?'512':'128'),e:'32',k:'2',routing:'hot',batch:'8 × 64'}[col];
+  if(values.includes(preferred))sel.value=preferred;
+  sel.onchange=draw;label.append(sel);by('controls').append(label);
+ }
+ draw();
+}
+function draw(){
+ const chosen=data[mode].rows.filter(r=>Array.from(document.querySelectorAll('#controls select')).every(s=>s.id==='batch'?r.batch+' × '+r.length===s.value:r[s.id]===s.value));
+ const ref=chosen.find(r=>r.backend==='reference');
+ const field=by('metric').value,through=field==='tokens_s',memory=field==='extra_mib';
+ const unit=through?' ток/с':memory?' МиБ':' мс';
+ const max=Math.max(...chosen.map(r=>+r[field]));
+ by('heading').textContent=mode==='lm'?'Вся модель с двумя блоками':('Слой MoE   ·   K = '+ref.k+'   ·   '+ref.d+' → '+ref.h+' → '+ref.d);
+ const ratio=r=>through||memory?r[field]/ref[field]:ref[field]/r[field];
+ by('rows').innerHTML=chosen.map(r=>'<div class="row"><b>'+r.backend+'</b><div class="track" title="Q1–Q3 по хосту, мс  '+fmt(r.q25,3)+'–'+fmt(r.q75,3)+'"><div class="fill" style="background:'+colors[r.backend]+';width:'+r[field]/max*100+'%"></div></div><div class="right">'+fmt(r[field],through?0:memory?2:3)+unit+'</div><b class="right">'+fmt(ratio(r),3)+'×</b></div>').join('');
+ by('legend').textContent=memory?'Показан прирост пика активной памяти PyTorch за серию. Справа указано отношение к reference. Меньше — лучше.':(through?'Длиннее — лучше. ':'Короче — лучше. ')+'Справа указано ускорение относительно reference. Выше 1× означает выигрыш.';
+ const best=chosen.reduce((a,b)=>(through?+a[field]>+b[field]:+a[field]<+b[field])?a:b);
+ by('note').textContent=(memory?'Минимальный прирост памяти у ':through?'Максимальная пропускная способность у ':'Минимальная медиана времени у ')+best.backend+' — '+fmt(best[field],through?0:3)+unit+'. '+(field==='wall_ms'?'У этой реализации интервал между квартилями '+fmt(best.q25,3)+'–'+fmt(best.q75,3)+' мс.':'');
+ const cuda=!!ref.event_ms;
+ by('detail').innerHTML='<tr><th>Вариант</th><th>Q1, мс</th><th>Медиана, мс</th><th>Q3, мс</th><th>Ток/с</th>'+(cuda?'<th>CUDA, мс</th><th>+ МиБ</th>':'')+'</tr>'+chosen.map(r=>'<tr><td>'+r.backend+'</td><td>'+fmt(r.q25,3)+'</td><td>'+fmt(r.wall_ms,3)+'</td><td>'+fmt(r.q75,3)+'</td><td>'+fmt(r.tokens_s,0)+'</td>'+(cuda?'<td>'+fmt(r.event_ms,3)+'</td><td>'+fmt(r.extra_mib,2)+'</td>':'')+'</tr>').join('');
+ by('balance').hidden=mode==='lm';
+ if(mode!=='lm'){
+ const counts=JSON.parse(ref.counts),total=counts.reduce((a,b)=>a+b),peak=Math.max(...counts);
+ by('hist').innerHTML=counts.map((v,i)=>'<div class="bar" title="E'+i+' · '+v+'" style="height:'+v/peak*80+'%"><b>'+v+'</b><span>'+i+'</span></div>').join('');
+ by('distribution').textContent=fmt(total,0)+' назначений. Наиболее загруженный эксперт получил '+peak+', в среднем на эксперта приходится '+fmt(total/counts.length,1)+'. Batched обрабатывает '+fmt(peak*counts.length,0)+' позиций. Доля пустых позиций — '+fmt(100*(1-1/ref.load_ratio),2)+' %.';
+ }
+ const protocol=data[mode].protocol;
+ by('foot').textContent='Прогревов — '+protocol.warmup+', серий — '+protocol.repeats+', проходов в серии — '+protocol.iterations+'. '+(mode==='lm'?'Исходный чекпойнт MoE. Один прямой проход без авторегрессионного цикла.':mode==='stress'?'Это отдельный прогон. Режим перекоса искусственный.':'В измерение входит маршрутизация.')+' Квартили и токены/с рассчитаны по времени хоста. Показаны сохранённые результаты.';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>change(b.dataset.key));switchDevice();
+</script></html>

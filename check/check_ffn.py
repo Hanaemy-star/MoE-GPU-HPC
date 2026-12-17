@@ -4,19 +4,11 @@ from src.models.ffn import DenseFFN
 
 torch.manual_seed(42)
 
-device = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
-)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-model = DenseFFN(
-    d_model=64,
-    d_ff=128
-).to(device)
+model = DenseFFN(d_model=64, d_ff=128).to(device)
 
-x = torch.randn(
-    4, 16, 64,
-    device=device
-)
+x = torch.randn(4, 16, 64, device=device)
 
 y = model(x)
 
@@ -32,12 +24,7 @@ print("Loss:", loss.item())
 loss.backward()
 
 for name, param in model.named_parameters():
-
-    print(
-        name,
-        "shape:", param.shape,
-        "has_grad:", param.grad is not None
-    )
+    print(name, "shape:", param.shape, "has_grad:", param.grad is not None)
 
     assert param.grad is not None
     assert torch.isfinite(param.grad).all()
